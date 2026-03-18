@@ -1,0 +1,6 @@
+@echo off
+echo Stopping old processes on port 8095...
+for /f "tokens=5" %%a in ('netstat -ano ^| findstr :8095') do taskkill /PID %%a /F 2>nul
+timeout /t 2 /nobreak >nul
+echo Starting KosamLMS backend on port 8095...
+python run.py
